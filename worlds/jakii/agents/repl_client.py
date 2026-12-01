@@ -217,24 +217,28 @@ class Jak2ReplClient:
             return
 
         if self.reader and self.writer:
-            self.log_info(logger, "[1/5] Listen on the game's port...")
+            self.log_info(logger, "[1/6] Listen on the game's port...")
             await asyncio.sleep(0.5)
             await self.send_form("(lt)", print_ok=False)
             await asyncio.sleep(3)
 
-            self.log_info(logger, "[2/5] Set debug flag to on...")
+            self.log_info(logger, "[2/6] Set debug flag to on...")
             await asyncio.sleep(0.5)
             await self.send_form("(set! *debug-segment* #t)", print_ok=False)
 
-            self.log_info(logger, "[3/5] Compile the game...")
+            self.log_info(logger, "[3/6] Compile the game...")
             await asyncio.sleep(0.5)
             await self.send_form("(mi)", print_ok=False)
 
-            self.log_info(logger, "[4/5] Set cheat mode to off...")
+            self.log_info(logger, "[4/6] Set debug flag to off...")
+            await asyncio.sleep(0.5)
+            await self.send_form("(set! *debug-segment* #f)", print_ok=False)
+
+            self.log_info(logger, "[5/6] Set cheat mode to off...")
             await asyncio.sleep(0.5)
             await self.send_form("(set! *cheat-mode* #f)", print_ok=False)
             await asyncio.sleep(0.5)
-            self.log_info(logger, "[5/5] Run the title screen...")
+            self.log_info(logger, "[6/6] Run the title screen...")
             await self.send_form("(start 'play (get-continue-by-name *game-info* \"title-start\"))")
             self.log_success(logger, "The REPL is ready!")
             self.connected = True
