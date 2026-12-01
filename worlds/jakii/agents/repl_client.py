@@ -231,6 +231,7 @@ class Jak2ReplClient:
             await self.send_form("(mi)", print_ok=False)
 
             self.log_info(logger, "[4/7] Play the silly sound effect :D")
+            await asyncio.sleep(0.5)
             await self.send_form("(dotimes (i 1) "
                                 "(sound-play-by-name "
                                 "(static-sound-name \"ring-disappear\") "
