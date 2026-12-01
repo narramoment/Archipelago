@@ -217,28 +217,34 @@ class Jak2ReplClient:
             return
 
         if self.reader and self.writer:
-            self.log_info(logger, "[1/6] Listen on the game's port...")
+            self.log_info(logger, "[1/7] Listen on the game's port...")
             await asyncio.sleep(0.5)
             await self.send_form("(lt)", print_ok=False)
             await asyncio.sleep(3)
 
-            self.log_info(logger, "[2/6] Set debug flag to on...")
+            self.log_info(logger, "[2/7] Set debug flag to on...")
             await asyncio.sleep(0.5)
             await self.send_form("(set! *debug-segment* #t)", print_ok=False)
 
-            self.log_info(logger, "[3/6] Compile the game...")
+            self.log_info(logger, "[3/7] Compile the game...")
             await asyncio.sleep(0.5)
             await self.send_form("(mi)", print_ok=False)
 
-            self.log_info(logger, "[4/6] Set debug flag to off...")
+            self.log_info(logger, "[4/7] Play the silly sound effect :D")
+            await self.send_form("(dotimes (i 1) "
+                                "(sound-play-by-name "
+                                "(static-sound-name \"ring-disappear\") "
+                                "(new-sound-id) 1024 0 0 (sound-group sfx) #t))", print_ok=False)
+
+            self.log_info(logger, "[5/7] Set debug flag to off...")
             await asyncio.sleep(0.5)
             await self.send_form("(set! *debug-segment* #f)", print_ok=False)
 
-            self.log_info(logger, "[5/6] Set cheat mode to off...")
+            self.log_info(logger, "[6/7] Set cheat mode to off...")
             await asyncio.sleep(0.5)
             await self.send_form("(set! *cheat-mode* #f)", print_ok=False)
             await asyncio.sleep(0.5)
-            self.log_info(logger, "[6/6] Run the title screen...")
+            self.log_info(logger, "[7/7] Run the title screen...")
             await self.send_form("(start 'play (get-continue-by-name *game-info* \"title-start\"))")
             self.log_success(logger, "The REPL is ready!")
             self.connected = True
