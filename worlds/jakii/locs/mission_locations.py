@@ -218,12 +218,12 @@ main_mission_table = {
     42: Jak2MissionData(mission_id=42, task_id=50, name="Mar's Tomb: Pass the second Test of Manhood",
                         rule=lambda state, player:
                         slums_to_market(state, player)
-                        and state.has_all(("Lens", "Gear", "Shard"), player)),
+                        and state.has_all(("Lens", "Gear", "Shard", "Daxter"), player)),
     43: Jak2MissionData(mission_id=43, task_id=51, name="Mar's Tomb: Defeat Baron in Mar's Tomb",
                         rule=lambda state, player:
                         slums_to_market(state, player)
                         and any_gun(state, player)
-                        and state.has_all(("Lens", "Gear", "Shard"), player)),
+                        and state.has_all(("Lens", "Gear", "Shard", "Daxter"), player)),
     # Act 3 (Tomb Baron Fight Complete)
     44: Jak2MissionData(mission_id=44, task_id=52, name="Fortress: Rescue Friends in Fortress",
                         rule=lambda state, player:
