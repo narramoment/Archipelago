@@ -33,6 +33,11 @@ class MinigameMedalChecks(Toggle):
     """If enabled, adds bronze/silver/gold medal locations for minigames and races as checks."""
     display_name = "Minigame Medal Checks"
 
+class DaxterRando(Toggle):
+    """If enabled, Daxter is shuffled into the item pool and you start the game without him. Without him, there are
+    certain missions and side missions that cannot be started without him, and you cannot use guns in vehicles."""
+    display_name = "Randomize Daxter"
+
 class Orbsanity(Toggle):
     """If enabled, Precursor Orbs are randomized. Orbs are collected as standalone checks, and picking up an orb
     sends an Archiplago Check instead of gathering orbs directly. Orb items received from Archipelago grants an orb!"""
@@ -130,6 +135,7 @@ class JakIIOptions(PerGameCommonOptions):
     specific_mission_for_completion: SpecificMissionForCompletion
     number_of_missions_for_completion: NumberOfMissionsForCompletion
     minigame_medal_checks: MinigameMedalChecks
+    daxter_rando: DaxterRando
     orbsanity: Orbsanity
     orbs: Orbs
     percent_filler_replaced_with_traps: PercentOfFillerItemsReplacedWithTraps

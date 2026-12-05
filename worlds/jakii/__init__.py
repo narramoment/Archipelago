@@ -13,7 +13,7 @@ from . import options
 from .game_id import jak2_name, jak2_max
 from .items import (item_table, ITEM_ID_KEY_START, ITEM_ID_KEY_END, ITEM_ID_FILLER_START, ITEM_ID_FILLER_END,
                     TRAP_ID_START, TRAP_ID_END, ORBSANITY_ID, Jak2ItemData, Jak2Item, orb_item_table,
-                    orb_to_id)
+                    orb_to_id, DAXTER_ID)
 from .locs import (mission_locations)
 from .locations import (JakIILocation, all_locations_table)
 from .locs.mission_locations import Jak2MissionData, get_minigame_medal_locations, get_orb_locations, orb_names_table
@@ -177,6 +177,8 @@ class JakIIWorld(World):
         elif item in orb_to_id.values():
             # Orbs, count is determined dynamically in create_items(), not here
             data.append((1, ItemClass.useful, 0))
+        elif item == DAXTER_ID:
+            data.append((1, ItemClass.progression | ItemClass.useful, 0))
         else:
             # If we try to make items with ID's outside defined ranges, something has gone wrong
             raise KeyError(f"Tried to fill item pool with unknown ID {item}. Valid ranges: "
@@ -195,6 +197,8 @@ class JakIIWorld(World):
             if TRAP_ID_START <= item_id <= TRAP_ID_END:
                 continue
             if item_id in orb_to_id.values():
+                continue
+            if item_id == DAXTER_ID and not self.options.daxter_rando:
                 continue
 
             data = self.item_data_helper(item_id)
@@ -331,6 +335,9 @@ class JakIIWorld(World):
                     orb.name,
                     orb.rule
                 )
+        if not self.options.daxter_rando:
+            loc = self.multiworld.get_location("Daxter", self.player)
+            loc.place_locked_item(self.create_item("Daxter"))
 
         self.multiworld.regions.append(mission_tree_region)
 
@@ -368,6 +375,7 @@ class JakIIWorld(World):
                                             "minigame_medal_checks",
                                             "orbsanity",
                                             "orbs",
+                                            "daxter_rando",
                                             )
         # Convert the AP mission_id to GOAL's task_id, since ap-verify-game-completed! compares against task_id.
         mission_id = options_dict["specific_mission_for_completion"]

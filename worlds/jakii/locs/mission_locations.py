@@ -168,9 +168,9 @@ main_mission_table = {
                         and state.has("JET-Board", player)),
     31: Jak2MissionData(mission_id=31, task_id=39, name="Haven City, West Marketplace: Rescue Lurkers for Brutter #1",
                         rule=lambda state, player:
-                        slums_to_port(state, player)
+                        (slums_to_port(state, player) or slums_to_market(state,player))
                         and any_gun(state, player)
-                        and state.has("Yellow Security Pass", player)),
+                        and state.has("Daxter", player)),
     32: Jak2MissionData(mission_id=32, task_id=40, name="Sewers: Drain Sewers to find Statue",
                         rule=lambda state, player:
                         slums_to_port(state, player)
@@ -199,7 +199,7 @@ main_mission_table = {
                         and state.has("JET-Board", player)),
     38: Jak2MissionData(mission_id=38, task_id=46, name="Haven City: Destroy 5 HellCat Cruisers",
                         rule=lambda state, player:
-                        state.has("Red Security Pass", player)
+                        state.has_all(("Red Security Pass", "Daxter"), player)
                         and any_gun(state, player)),
     39: Jak2MissionData(mission_id=39, task_id=47, name="Haven City, Bazaar: Beat Onin Game",
                         rule=lambda state, player:
@@ -214,7 +214,7 @@ main_mission_table = {
     41: Jak2MissionData(mission_id=41, task_id=49, name="Mar's Tomb: Pass the first Test of Manhood",
                         rule=lambda state, player:
                         slums_to_market(state, player)
-                        and state.has_all(("Lens", "Gear", "Shard"), player)),
+                        and state.has_all(("Lens", "Gear", "Shard", "Daxter"), player)),
     42: Jak2MissionData(mission_id=42, task_id=50, name="Mar's Tomb: Pass the second Test of Manhood",
                         rule=lambda state, player:
                         slums_to_market(state, player)
@@ -235,7 +235,8 @@ main_mission_table = {
                         and any_gun(state, player)),
     46: Jak2MissionData(mission_id=46, task_id=55, name="Stadium: Win Class 2 Race at Stadium",
                         rule=lambda state, player:
-                        slums_to_stadium(state, player)),
+                        slums_to_stadium(state, player)
+                        and state.has("Daxter", player)),
     47: Jak2MissionData(mission_id=47, task_id=56, name="Haven City: Protect Hideout from Bombots",
                         rule=lambda state, player:
                         state.has_all(("Red Security Pass", "Vulcan Fury"), player)),
@@ -264,7 +265,7 @@ main_mission_table = {
     53: Jak2MissionData(mission_id=53, task_id=62, name="Haven City, West Marketplace: Rescue Lurkers for Brutter #2",
                         rule=lambda state, player:
                         slums_to_market(state, player)
-                        and (state.has("Yellow Security Pass", player))
+                        and state.has("Daxter", player)
                         and any_gun(state, player)),
     54: Jak2MissionData(mission_id=54, task_id=63, name="Stadium: Win Class 1 Race at Stadium",
                         rule=lambda state, player:
@@ -286,7 +287,8 @@ main_mission_table = {
                         and any_gun(state, player)),
     58: Jak2MissionData(mission_id=58, task_id=67, name="Hip-Hog Saloon: Beat the Metal Head Mash Game",
                         rule=lambda state, player:
-                        slums_to_port(state, player)),
+                        slums_to_port(state, player)
+                        and state.has("Daxter", player)),
     59: Jak2MissionData(mission_id=59, task_id=68, name="Under Port: Find Sig in Under Port",
                         rule=lambda state, player:
                         slums_to_port(state, player)
@@ -419,7 +421,8 @@ side_mission_table = {
                              slums_to_stadium(state, player)),
     129: Jak2SideMissionData(mission_id=129, task_id=105, name="Class 2 Race",
                              rule=lambda state, player:
-                             slums_to_stadium(state, player)),
+                             slums_to_stadium(state, player)
+                             and state.has("Daxter", player)),
     130: Jak2SideMissionData(mission_id=130, task_id=106, name="Class 1 Race",
                              rule=lambda state, player:
                              slums_to_stadium(state, player)),
@@ -442,6 +445,11 @@ side_tasks_to_missions = {miss.task_id: miss for _, miss in side_mission_table.i
 ITEM_CHECK_LOCATION_OFFSET = 10000
 
 item_check_table = {
+    ITEM_CHECK_LOCATION_OFFSET + 12: Jak2MissionData(mission_id=ITEM_CHECK_LOCATION_OFFSET + 12,
+                                                     task_id=0,
+                                                     name="Daxter",
+                                                     rule=lambda state, player:
+                                                     main_mission_table[1].rule(state,player)),
     ITEM_CHECK_LOCATION_OFFSET + 13: Jak2MissionData(mission_id=ITEM_CHECK_LOCATION_OFFSET + 13,
                                                      task_id=0,
                                                      name="Dark Jak",
@@ -1142,7 +1150,7 @@ orb_names_table = {
     237: Jak2OrbData(orb_id=237, location_id=ORB_LOCATION_OFFSET + 237, name="Destroy Blast Bots - Orb 2",
                      rule=lambda state, player: side_mission_table[124].rule(state, player)),
     238: Jak2OrbData(orb_id=238, location_id=ORB_LOCATION_OFFSET + 238, name="Destroy Blast Bots - Orb 3",
-                     rule=lambda state, player: side_mission_table[123].rule(state, player)),
+                     rule=lambda state, player: side_mission_table[124].rule(state, player)),
     239: Jak2OrbData(orb_id=239, location_id=ORB_LOCATION_OFFSET + 239, name="Collection 3 - Orb 1",
                      rule=lambda state, player: side_mission_table[121].rule(state, player)),
     240: Jak2OrbData(orb_id=240, location_id=ORB_LOCATION_OFFSET + 240, name="Collection 3 - Orb 2",

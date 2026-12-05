@@ -396,7 +396,8 @@ class Jak2ReplClient:
                             oracle_cost_level3: int,
                             minigame_medal_checks: int = 0,
                             orbsanity: int = 0,
-                            orbs: int = 1) -> bool:
+                            orbs: int = 1,
+                            daxter_rando: int = 0) -> bool:
         sanitized_name = self.sanitize_file_text(slot_name)
         sanitized_seed = self.sanitize_file_text(slot_seed)
 
@@ -414,7 +415,8 @@ class Jak2ReplClient:
                                   f":oracle-cost-level3 {oracle_cost_level3} "
                                   f":minigame-medal-checks {minigame_medal_checks} "
                                   f":orbsanity {orbsanity} "
-                                  f":orbs {orbs} )) ", print_ok=False)
+                                  f":orbs {orbs} "
+                                  f":daxter-rando {daxter_rando} )) ", print_ok=False)
         message = (f"Setting options: \n"
                    f"   Slot Name {sanitized_name}, \n"
                    f"   Slot Seed {sanitized_seed}, \n"
@@ -429,7 +431,8 @@ class Jak2ReplClient:
                    f"   Oracle Cost Level3 {oracle_cost_level3}, \n"
                    f"   Minigame Medal Checks {minigame_medal_checks}, \n"
                    f"   Orbsanity {orbsanity}, \n"
-                   f"   Orbs {orbs}... ")
+                   f"   Orbs {orbs}, \n" 
+                   f"   Randomize Daxter {daxter_rando}... ")
         if ok:
             logger.debug(message + "Success!")
         else:

@@ -1,6 +1,5 @@
 from BaseClasses import Item
 from .game_id import jak2_name, jak2_max
-from ..jakanddaxter import orb_item_table
 
 
 class Jak2Item(Item):
@@ -26,7 +25,8 @@ ITEM_ID_FILLER_START = 34       # Filler items start at ID 34 (Dark Eco Pill)
 ITEM_ID_FILLER_END = 39         # Standard filler items end at ID 39
 TRAP_ID_START = 40              # Trap items start at ID 40 (Trip Trap)
 TRAP_ID_END = 56                # Trap items end at ID 55
-ORBSANITY_ID = 57               # Orbs.
+DAXTER_ID = 57                  # Daxter
+ORBSANITY_ID = 58               # Orbs.
 
 orb_item_table = {
     1: "1 Precursor Orb"
@@ -117,9 +117,12 @@ item_table = {
     55: Jak2ItemData(item_id=55, name="Hero Trap", symbol="hardcore"),
     56: Jak2ItemData(item_id=56, name="Reverse Trap", symbol="turn-right-to-go-left"),
 
-    # Orbs (ID 57)
+    # Optional Item (Daxter) (ID 57)
+    57: Jak2ItemData(item_id=57, name="Daxter", symbol="sidekick"),
+
+    # Orbs (ID 58)
     **{
         orb_to_id[size]: Jak2ItemData(item_id=orb_to_id[size], name=name, symbol="orb")
         for size, name in orb_item_table.items()
-    }
+    },
 }

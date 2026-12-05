@@ -195,7 +195,8 @@ class Jak2Context(CommonContext):
                     slot_data.get("oracle_cost_level3", 100),
                     slot_data.get("minigame_medal_checks", 0),
                     slot_data.get("orbsanity", 0),
-                    slot_data.get("orbs", 1)))
+                    slot_data.get("orbs", 1),
+                    slot_data.get("daxter_rando", 0)))
 
             # Tell the server if Deathlink is enabled or disabled in-game, allowing us to "remember" the user's choice.
             self.on_deathlink_toggle()
