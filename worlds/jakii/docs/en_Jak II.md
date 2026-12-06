@@ -12,6 +12,9 @@ In addition, the rewards that you get from the main missions are scattered acros
 
 ## What are the Special Items? What do they unlock (if applicable)?
 
+### Optional Randomization
+- Daxter (yes, seriously)
+
 ### Morph Gun/Upgrades
 - Scatter Gun
 - Blaster
