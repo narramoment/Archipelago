@@ -143,18 +143,28 @@ note, if you don't have the correct items to go to a specific place, you cannot 
 
 ## What items do I need to utilize the warp menu?
 
-| Location Name                        | Items Required                                             |
-|--------------------------------------|------------------------------------------------------------|
-| Underground Hideout                  | N/A                                                        |
-| Hip-Hog Saloon                       | Red Security Pass or BOTH Green and Yellow Security Passes |
-| The Power Station                    | Items required for the Slums to Port Route                 |
-| Onin's Tent                          | Items required for the Slums to Market Route               |
-| The Stadium                          | Items required for the Slums to Stadium Route              |
-| The entrance of Baron Praxis' Palace | Items required for the Slums to Market Route               |
-| The Landing Pad                      | Items required for the Slums to Landing Route              |
+| Location Name                            | Items Required                                             |
+|------------------------------------------|------------------------------------------------------------|
+| Underground Hideout                      | N/A                                                        |
+| Hip-Hog Saloon                           | Red Security Pass or BOTH Green and Yellow Security Passes |
+| The Power Station                        | Items required for the Slums to Port Route                 |
+| Onin's Tent                              | Items required for the Slums to Market Route               |
+| The Stadium                              | Items required for the Slums to Stadium Route              |
+| The entrance of Baron Praxis' Palace     | Items required for the Slums to Market Route               |
+| The Landing Pad                          | Items required for the Slums to Landing Route              |
+| The Gardens (outside of Mountain Temple) | Items required for the Slums to Market Route               |
+| The Oracle (Water Slums)                 | N/A                                                        |
 
 NOTE: Documentation for each route can be found on the logic spreadsheet in the Jak II Discord thread, or you can just
 use Pop Tracker to track each route individually.
+
+## Logic says I have access to missions in the Port, but I can't access it through Haven City. What else can I do?
+
+If you have the JET-Board and the Air Train Pass, you can access the Port (and the Hip Hog Saloon) through the pumping
+station. You simply have to ride the JET-Board across the grind rails to behind the pumping station, then access the
+Air Train at the landing pad, which you can ride to the Haven City Port. This logic also applies to anything that can
+be accessed through the Haven City Port, including (but not limited to) the Power Station, the Haven City Sewers (and
+the Industrial Sector), and anything in the marketplace areas.
 
 ## I think I found a bug, where should I report it?
 
