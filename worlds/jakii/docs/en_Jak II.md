@@ -78,16 +78,19 @@ Indications of "Locked" or "Unlocked" determine whether the items are currently 
 
 ## What is the goal of the game once randomized?
 
-Currently, the default goal is to raid the Metal Head Nest and defeat Metal Kor. In order to do so, you need access to 
-the Air Train, any gun, and all the following:
-- The Heart of Mar
-- The Time Map
-- The Rift Rider
-- The Precursor Stone
-- Dark Jak
+By default, the goal is defeating Metal Kor, but you have the choice between choosing either to kill a specific boss, 
+reaching mar's tomb or completing a given number of missions. The goals, and their respective requirements, 
+are as follows:
 
-In addition, you may also choose to complete a given number of missions of your choosing. Five missions at minimum, and
-ninety-two at max!
+| Selected Goal          | Requirements (where applicable)                                                          |
+|------------------------|------------------------------------------------------------------------------------------|
+| Defeat Metal Kor       | The Heart of Mar, The Time Map, The Rift Rider, The Precursor Stone, Dark Jak, and a gun |
+| Defeat Baron at Palace | A gun, and any combination of items to satisfy the Slums to Stadium Route                |
+| Defeat Baron at Tomb   | A gun, The Mountain Temple's items, and Daxter                                           |
+| Unlock Mar's Tomb      | The items for the Slums to Market Route, the JET-Board, and Mar's Completed Seal         |
+| Complete _ Missions    | Any of the above goals of your choosing, and however many missions you choose to finish. |
+
+**NOTE: all of these requirements are also tracked by the poptracker and the logic spreadsheet.**
 
 ## What happens when I complete a mission, main or side?
 
@@ -96,7 +99,7 @@ mission list, and your Jak II client will tell you what item you sent out or rec
 In the case of the side missions, a similar case will occur, in that you will receive the respective precursor orbs in 
 game, as well as your text client telling you what you found and who it belongs to.
 
-## What happens when I come across an item location from vanilla?
+## What happens when I come across an item location from the vanilla game?
 
 When you check an item location, you'll send out the check for that location, and, if it completes a mission, it'll also
 send out the check for the mission. For example, helping out Kor and the kid after escaping prison has two checks: one
@@ -165,8 +168,8 @@ note, if you don't have the correct items to go to a specific place, you cannot 
 | The Gardens (outside of Mountain Temple) | Items required for the Slums to Market Route               |
 | The Oracle (Water Slums)                 | N/A                                                        |
 
-NOTE: Documentation for each route can be found on the logic spreadsheet in the Jak II Discord thread, or you can just
-use Pop Tracker to track each route individually.
+**NOTE: Documentation for each route can be found on the logic spreadsheet in the Jak II Discord thread, or you can just
+use Pop Tracker to track each route individually.**
 
 ## Logic says I have access to missions in the Port, but I can't access it through Haven City. What else can I do?
 
