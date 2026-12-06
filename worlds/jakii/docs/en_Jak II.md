@@ -2,10 +2,17 @@
 
 ## What does randomization do?
 
-The game currently contains the following Location Checks:
+The game currently contains the following Location Checks (mandatory and optional):
+
+Mandatory Checks:
 - All 65 Main Missions
 - All 27 Side Missions (all the ones listed on the wiki, plus two races and the jet board challenge)
-- All story-relevant items
+- All story-relevant items and upgrades
+
+Optional Checks:
+- All 268 Precursor Orbs
+- Minigame Medals
+- Daxter
 
 These may contain items for different games, as well as items within Jak II.
 In addition, the rewards that you get from the main missions are scattered across the multiworld!
