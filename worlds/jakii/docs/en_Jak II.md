@@ -179,6 +179,13 @@ Air Train at the landing pad, which you can ride to the Haven City Port. This lo
 be accessed through the Haven City Port, including (but not limited to) the Power Station, the Haven City Sewers (and
 the Industrial Sector), and anything in the marketplace areas.
 
+## Where is the deathlink option? I don't see it in my yaml file!
+
+The deathlink option is an in-game toggle, found in `Game Options`, then `Archipelago Options`. There, you can toggle
+deathlink on and off as much or as little as you'd like, and enjoy it as you please. Though, you'd need to make sure
+that you disconnect from the server before closing the game, so that the server can properly toggle deathlink for you
+upon re-connecting.
+
 ## I think I found a bug, where should I report it?
 
 Depending on the nature of the bug, there are a few options:
