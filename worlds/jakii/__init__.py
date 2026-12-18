@@ -16,7 +16,8 @@ from .items import (item_table, ITEM_ID_KEY_START, ITEM_ID_KEY_END, ITEM_ID_FILL
                     orb_to_id, DAXTER_ID)
 from .locs import (mission_locations)
 from .locations import (JakIILocation, all_locations_table)
-from .locs.mission_locations import Jak2MissionData, get_minigame_medal_locations, get_orb_locations, orb_names_table
+from .locs.mission_locations import (Jak2MissionData, get_minigame_medal_locations, get_orb_locations, orb_names_table,
+                                     minigame_medal_table)
 from .regs.region_base import JakIIRegion
 from worlds.jakii.rules import (slums_to_port, slums_to_stadium, slums_to_market, slums_to_landing, slums_to_nest,
                                 any_gun)
@@ -264,7 +265,6 @@ class JakIIWorld(World):
         if self.options.minigame_medal_checks:
             scatter_gun_mission = all_locations_table[7]
             blaster_gun_mission = all_locations_table[18]
-            onin_mission = all_locations_table[39]
             jetboard_mission = all_locations_table[16]
             class3_mission = all_locations_table[35]
             class2_mission = all_locations_table[46]
@@ -294,7 +294,6 @@ class JakIIWorld(World):
                                                                               and slums_to_port(state, player),
                 "Peacemaker Gun Course - Gold Medal": lambda state, player: state.has("Peacemaker", player)
                                                                             and slums_to_port(state, player),
-                "Onin's Game - Medal": onin_mission.rule,
                 "JET-Board Challenge - Bronze Medal": jetboard_mission.rule,
                 "JET-Board Challenge - Silver Medal": jetboard_mission.rule,
                 "JET-Board Challenge - Gold Medal": jetboard_mission.rule,
@@ -324,9 +323,9 @@ class JakIIWorld(World):
                 "Erol Race - Gold Medal": erol_race_mission.rule,
             }
 
-            for name, loc_id in get_minigame_medal_locations(True).items():
-                rule = medal_rules.get(name, lambda state, player: True)
-                mission_tree_region.add_jak_mission(loc_id, name, rule)
+            for medal in minigame_medal_table.values():
+                rule = medal_rules.get(medal.name, medal.rule)
+                mission_tree_region.add_jak_mission(medal.location_id, medal.name, rule)
 
         if self.options.orbsanity:
             for orb in orb_names_table.values():

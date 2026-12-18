@@ -40,10 +40,14 @@ class Jak2MedalData:
     location_id: int
     name: str
 
-    def __init__(self, medal_id: int, location_id: int, name: str):
+    def __init__(self, medal_id: int, location_id: int, name: str, rule: Optional[Callable] = None):
         self.medal_id = medal_id
         self.location_id = location_id
         self.name = name
+        if rule:
+            self.rule = rule
+        else:
+            self.rule = lambda state, player: True
 
 class Jak2OrbData:
     orb_id: int
@@ -643,7 +647,9 @@ minigame_medal_table = {
     10: Jak2MedalData(medal_id=10, location_id=MEDAL_LOCATION_OFFSET + 10, name="Peacemaker Gun Course - Bronze Medal"),
     11: Jak2MedalData(medal_id=11, location_id=MEDAL_LOCATION_OFFSET + 11, name="Peacemaker Gun Course - Silver Medal"),
     12: Jak2MedalData(medal_id=12, location_id=MEDAL_LOCATION_OFFSET + 12, name="Peacemaker Gun Course - Gold Medal"),
-    13: Jak2MedalData(medal_id=13, location_id=MEDAL_LOCATION_OFFSET + 13, name="Onin's Game - Medal"),
+    13: Jak2MedalData(medal_id=13, location_id=MEDAL_LOCATION_OFFSET + 13, name="Onin's Game - Medal",
+                      rule=lambda state, player: all(main_mission_table[m].rule(state, player)
+                                                     for m in (39, 14, 37, 40, 51))),
     14: Jak2MedalData(medal_id=14, location_id=MEDAL_LOCATION_OFFSET + 14, name="JET-Board Challenge - Bronze Medal"),
     15: Jak2MedalData(medal_id=15, location_id=MEDAL_LOCATION_OFFSET + 15, name="JET-Board Challenge - Silver Medal"),
     16: Jak2MedalData(medal_id=16, location_id=MEDAL_LOCATION_OFFSET + 16, name="JET-Board Challenge - Gold Medal"),
@@ -864,11 +870,14 @@ orb_names_table = {
                     rule=lambda state, player: main_mission_table[63].rule(state, player)),
     # Synthetic orb-equivalents from minigames/tasks (95-241)
     95: Jak2OrbData(orb_id=95, location_id=ORB_LOCATION_OFFSET + 95, name="Onin's Game - Orb 1",
-                    rule=lambda state, player: main_mission_table[39].rule(state, player)),
+                    rule=lambda state, player: all(main_mission_table[m].rule(state, player)
+                                                   for m in (39, 14, 37, 40, 51))),
     96: Jak2OrbData(orb_id=96, location_id=ORB_LOCATION_OFFSET + 96, name="Onin's Game - Orb 2",
-                    rule=lambda state, player: main_mission_table[39].rule(state, player)),
+                    rule=lambda state, player: all(main_mission_table[m].rule(state, player)
+                                                   for m in (39, 14, 37, 40, 51))),
     97: Jak2OrbData(orb_id=97, location_id=ORB_LOCATION_OFFSET + 97, name="Onin's Game - Orb 3",
-                    rule=lambda state, player: main_mission_table[39].rule(state, player)),
+                    rule=lambda state, player: all(main_mission_table[m].rule(state, player)
+                                                   for m in (39, 14, 37, 40, 51))),
     98: Jak2OrbData(orb_id=98, location_id=ORB_LOCATION_OFFSET + 98, name="Scatter Gun Course - Orb 1",
                     rule=lambda state, player: main_mission_table[7].rule(state, player)),
     99: Jak2OrbData(orb_id=99, location_id=ORB_LOCATION_OFFSET + 99, name="Scatter Gun Course - Orb 2",
