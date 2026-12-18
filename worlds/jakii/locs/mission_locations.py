@@ -40,14 +40,10 @@ class Jak2MedalData:
     location_id: int
     name: str
 
-    def __init__(self, medal_id: int, location_id: int, name: str, rule: Optional[Callable] = None):
+    def __init__(self, medal_id: int, location_id: int, name: str):
         self.medal_id = medal_id
         self.location_id = location_id
         self.name = name
-        if rule:
-            self.rule = rule
-        else:
-            self.rule = lambda state, player: True
 
 class Jak2OrbData:
     orb_id: int
@@ -647,9 +643,7 @@ minigame_medal_table = {
     10: Jak2MedalData(medal_id=10, location_id=MEDAL_LOCATION_OFFSET + 10, name="Peacemaker Gun Course - Bronze Medal"),
     11: Jak2MedalData(medal_id=11, location_id=MEDAL_LOCATION_OFFSET + 11, name="Peacemaker Gun Course - Silver Medal"),
     12: Jak2MedalData(medal_id=12, location_id=MEDAL_LOCATION_OFFSET + 12, name="Peacemaker Gun Course - Gold Medal"),
-    13: Jak2MedalData(medal_id=13, location_id=MEDAL_LOCATION_OFFSET + 13, name="Onin's Game - Medal",
-                      rule=lambda state, player: all(main_mission_table[m].rule(state, player)
-                                                     for m in (39, 14, 37, 40, 51))),
+    13: Jak2MedalData(medal_id=13, location_id=MEDAL_LOCATION_OFFSET + 13, name="Onin's Game - Medal"),
     14: Jak2MedalData(medal_id=14, location_id=MEDAL_LOCATION_OFFSET + 14, name="JET-Board Challenge - Bronze Medal"),
     15: Jak2MedalData(medal_id=15, location_id=MEDAL_LOCATION_OFFSET + 15, name="JET-Board Challenge - Silver Medal"),
     16: Jak2MedalData(medal_id=16, location_id=MEDAL_LOCATION_OFFSET + 16, name="JET-Board Challenge - Gold Medal"),

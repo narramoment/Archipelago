@@ -16,8 +16,7 @@ from .items import (item_table, ITEM_ID_KEY_START, ITEM_ID_KEY_END, ITEM_ID_FILL
                     orb_to_id, DAXTER_ID)
 from .locs import (mission_locations)
 from .locations import (JakIILocation, all_locations_table)
-from .locs.mission_locations import (Jak2MissionData, get_minigame_medal_locations, get_orb_locations, orb_names_table,
-                                     minigame_medal_table)
+from .locs.mission_locations import Jak2MissionData, get_minigame_medal_locations, get_orb_locations, orb_names_table
 from .regs.region_base import JakIIRegion
 from worlds.jakii.rules import (slums_to_port, slums_to_stadium, slums_to_market, slums_to_landing, slums_to_nest,
                                 any_gun)
@@ -294,6 +293,8 @@ class JakIIWorld(World):
                                                                               and slums_to_port(state, player),
                 "Peacemaker Gun Course - Gold Medal": lambda state, player: state.has("Peacemaker", player)
                                                                             and slums_to_port(state, player),
+                "Onin's Game - Medal": lambda state, player: all(all_locations_table[m].rule (state, player)
+                                                                 for m in (39, 14, 37, 40, 51)),
                 "JET-Board Challenge - Bronze Medal": jetboard_mission.rule,
                 "JET-Board Challenge - Silver Medal": jetboard_mission.rule,
                 "JET-Board Challenge - Gold Medal": jetboard_mission.rule,
@@ -323,9 +324,9 @@ class JakIIWorld(World):
                 "Erol Race - Gold Medal": erol_race_mission.rule,
             }
 
-            for medal in minigame_medal_table.values():
-                rule = medal_rules.get(medal.name, medal.rule)
-                mission_tree_region.add_jak_mission(medal.location_id, medal.name, rule)
+            for name, loc_id in get_minigame_medal_locations(True).items():
+                rule = medal_rules.get(name, lambda state, player: True)
+                mission_tree_region.add_jak_mission(loc_id, name, rule)
 
         if self.options.orbsanity:
             for orb in orb_names_table.values():
