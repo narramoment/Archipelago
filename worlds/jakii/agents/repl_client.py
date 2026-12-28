@@ -15,7 +15,6 @@ from asyncio import StreamReader, StreamWriter, Lock
 
 from NetUtils import NetworkItem
 from ..items import item_table, Jak2ItemData, TRAP_ID_START, TRAP_ID_END, ITEM_ID_FILLER_START, ITEM_ID_FILLER_END
-from ..game_id import jak2_gk, jak2_goalc
 
 logger = logging.getLogger("Jak2ReplClient")
 
@@ -63,6 +62,9 @@ class Jak2ReplClient:
     gk_process: OpenProcess | None = None
     goalc_process: OpenProcess | None = None
 
+    gk_pid: int | None = None
+    goalc_pid: int | None = None
+
     item_inbox: dict[int, NetworkItem] = {}
     inbox_index = 0
     json_message_queue: Queue[JsonMessageData] = queue.Queue()
@@ -100,7 +102,7 @@ class Jak2ReplClient:
 
         if self.connected:
             try:
-                OpenProcess(name=jak2_gk)
+                self.gk_process = OpenProcess(pid=self.gk_pid)
             except PyMemoryEditorError as e:
                 msg = (
                     f"Error reading game memory! (Did the game crash?)\n"
@@ -117,7 +119,7 @@ class Jak2ReplClient:
                 self.connected = False
             try:
                 # Ping to see if it's alive.
-                OpenProcess(name=jak2_goalc)
+                self.goalc_process = OpenProcess(pid=self.goalc_pid)
             except PyMemoryEditorError as e:
                 msg = (
                     f"Error sending data to compiler! (Did the compiler crash?)\n"
@@ -184,7 +186,10 @@ class Jak2ReplClient:
 
     async def connect(self):
         try:
-            self.gk_process = OpenProcess(name=jak2_gk)
+            if self.gk_pid is None:
+                raise PyMemoryEditorError("Game PID has not been assigned.")
+
+            self.gk_process = OpenProcess(pid=self.gk_pid)
             logger.debug("Found the gk process: " + str(self.gk_process.pid))
         except PyMemoryEditorError as e:
             self.log_error(logger, "Could not find the game process.")
@@ -192,7 +197,10 @@ class Jak2ReplClient:
             return
 
         try:
-            self.goalc_process = OpenProcess(name=jak2_goalc)
+            if self.goalc_pid is None:
+                raise PyMemoryEditorError("Compiler PID has not been assigned.")
+
+            self.goalc_process = OpenProcess(pid=self.goalc_pid)
             logger.debug("Found the goalc process: " + str(self.goalc_process.pid))
         except PyMemoryEditorError as e:
             self.log_error(logger, "Could not find the compiler process.")

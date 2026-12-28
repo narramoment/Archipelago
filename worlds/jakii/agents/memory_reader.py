@@ -21,7 +21,6 @@ from worlds.jakii.locs.mission_locations import (main_tasks_to_missions,
                                                  get_item_id_by_feature_id,
                                                  medal_ids_to_medals,
                                                  orb_ids_to_orbs)
-from ..game_id import jak2_gk
 
 logger = logging.getLogger("Jak2MemoryReader")
 
@@ -210,6 +209,8 @@ class Jak2MemoryReader:
         self.log_warn = log_warn_callback
         self.log_success = log_success_callback
         self.log_info = log_info_callback
+        self.gk_pid = None
+        self.gk_process = None
 
     async def main_tick(self):
         if self.initiated_connect:
@@ -218,7 +219,7 @@ class Jak2MemoryReader:
 
         if self.connected:
             try:
-                OpenProcess(name=jak2_gk)
+                self.gk_process = OpenProcess(pid=self.gk_pid)
             except PyMemoryEditorError as e:
                 msg = (
                     f"Error reading game memory! (Did the game crash?)\n"
@@ -262,11 +263,11 @@ class Jak2MemoryReader:
 
     async def connect(self):
         try:
-            self.gk_process = OpenProcess(name=jak2_gk)
-            if self.gk_process:
-                logger.debug("Found the gk process: " + str(self.gk_process.pid) if self.gk_process else None)
-            else:
-                return
+            if self.gk_pid is None:
+                raise PyMemoryEditorError("Game PID has not been assigned.")
+
+            self.gk_process = OpenProcess(pid=self.gk_pid)
+            logger.debug("Found the gk process: " + str(self.gk_process.pid))
         except PyMemoryEditorError as e:
             self.log_error(logger, "Could not find the game process.")
             logger.error(e)

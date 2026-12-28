@@ -446,26 +446,10 @@ async def run_game(ctx: Jak2Context):
 
     # These may already be running. If they are not running, try to start them.
     gk_running = False
-    try:
-        OpenProcess(name=jak2_gk)
-        gk_running = True
-    except ProcessNotFoundError:
-        ctx.on_log_warn(logger, "Game not running, attempting to start.")
-    except AmbiguousProcessNameError:
-        ctx.on_log_error(logger, "Two or more instances of the game were found. "
-                                         "Please close one and restart this client.")
-        return
+    gk_pid = None
 
     goalc_running = False
-    try:
-        OpenProcess(name=jak2_goalc)
-        goalc_running = True
-    except ProcessNotFoundError:
-        ctx.on_log_warn(logger, "Compiler not running, attempting to start.")
-    except AmbiguousProcessNameError:
-        ctx.on_log_error(logger, "Two or more instances of the game were found. "
-                                         "Please close one and restart this client.")
-        return
+    goalc_pid = None
 
     try:
         auto_detect_root_directory = JakIIWorld.settings.auto_detect_root_directory
@@ -550,6 +534,8 @@ async def run_game(ctx: Jak2Context):
                     )
                 else:
                     gk_process = subprocess.Popen(gk_args, stdout=log_file, stderr=log_file)
+            gk_pid = gk_process.pid
+            logger.debug(f"Started gk process: {gk_pid}")
 
         if not goalc_running:
             # For the OpenGOAL Compiler, the existence of the "data" subfolder indicates you are running it from
@@ -630,6 +616,9 @@ async def run_game(ctx: Jak2Context):
                 terminal = [which("open"), "-W", "-a", "Terminal.app"]
                 goalc_process = subprocess.Popen([*terminal, *goalc_args])
 
+            goalc_pid = goalc_process.pid
+            logger.debug(f"Started goalc process: {goalc_pid}")
+
     except AttributeError as e:
         if " " in e.args[0]:
             # YAML keys in Host.yaml ought to contain no spaces, which means this is a much more important error.
@@ -649,10 +638,25 @@ async def run_game(ctx: Jak2Context):
         ctx.on_log_error(logger, msg)
         return
 
+    # Verify BOTH gk and goalc are ID'd
+    if gk_pid is None or goalc_pid is None:
+        ctx.on_log_error(logger, "Unable to identify the game and compiler process IDs.")
+        return
+
+    # Pass along the PIDs to both the REPL and Memory Reader
+    ctx.repl.gk_pid = gk_pid
+    ctx.repl.goalc_pid = goalc_pid
+
+    ctx.memr.gk_pid = gk_pid
+
+    logger.debug(f"Assigned gk PID: {gk_pid}")
+    logger.debug(f"Assigned goalc PID: {goalc_pid}")
+
     # Auto connect the repl and memr agents. Sleep 5 because goalc takes just a little bit of time to load,
     # and it's not something we can await.
     ctx.on_log_info(logger, "This may take a bit... Wait for the game's title sequence before continuing!")
     await asyncio.sleep(5)
+
     ctx.repl.initiated_connect = True
     ctx.memr.initiated_connect = True
 
