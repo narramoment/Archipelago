@@ -212,14 +212,14 @@ class Jak2MemoryReader:
         self.gk_pid = None
         self.gk_process = None
 
-    async def main_tick(self):
+    async def main_tick(self, gk_pid: int):
         if self.initiated_connect:
-            await self.connect()
+            await self.connect(gk_pid)
             self.initiated_connect = False
 
         if self.connected:
             try:
-                self.gk_process = OpenProcess(pid=self.gk_pid)
+                self.gk_process = OpenProcess(pid=gk_pid)
             except PyMemoryEditorError as e:
                 msg = (
                     f"Error reading game memory! (Did the game crash?)\n"
@@ -261,12 +261,12 @@ class Jak2MemoryReader:
             if self.send_deathlink:
                 self.inform_died()
 
-    async def connect(self):
+    async def connect(self, gk_pid: int):
         try:
-            if self.gk_pid is None:
+            if gk_pid is None:
                 raise PyMemoryEditorError("Game PID has not been assigned.")
 
-            self.gk_process = OpenProcess(pid=self.gk_pid)
+            self.gk_process = OpenProcess(pid=gk_pid)
             logger.debug("Found the gk process: " + str(self.gk_process.pid))
         except PyMemoryEditorError as e:
             self.log_error(logger, "Could not find the game process.")

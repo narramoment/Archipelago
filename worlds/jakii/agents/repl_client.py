@@ -95,14 +95,14 @@ class Jak2ReplClient:
         self.log_info = log_info_callback
         self.memr = memr
 
-    async def main_tick(self):
+    async def main_tick(self, gk_pid: int, goalc_pid: int):
         if self.initiated_connect:
-            await self.connect()
+            await self.connect(gk_pid, goalc_pid)
             self.initiated_connect = False
 
         if self.connected:
             try:
-                self.gk_process = OpenProcess(pid=self.gk_pid)
+                self.gk_process = OpenProcess(pid=gk_pid)
             except PyMemoryEditorError as e:
                 msg = (
                     f"Error reading game memory! (Did the game crash?)\n"
@@ -119,7 +119,7 @@ class Jak2ReplClient:
                 self.connected = False
             try:
                 # Ping to see if it's alive.
-                self.goalc_process = OpenProcess(pid=self.goalc_pid)
+                self.goalc_process = OpenProcess(pid=goalc_pid)
             except PyMemoryEditorError as e:
                 msg = (
                     f"Error sending data to compiler! (Did the compiler crash?)\n"
@@ -184,12 +184,12 @@ class Jak2ReplClient:
                 self.log_error(logger, f"Unexpected response from REPL: {response}")
                 return False
 
-    async def connect(self):
+    async def connect(self, gk_pid: int, goalc_pid: int):
         try:
-            if self.gk_pid is None:
+            if gk_pid is None:
                 raise PyMemoryEditorError("Game PID has not been assigned.")
 
-            self.gk_process = OpenProcess(pid=self.gk_pid)
+            self.gk_process = OpenProcess(pid=gk_pid)
             logger.debug("Found the gk process: " + str(self.gk_process.pid))
         except PyMemoryEditorError as e:
             self.log_error(logger, "Could not find the game process.")
@@ -197,10 +197,10 @@ class Jak2ReplClient:
             return
 
         try:
-            if self.goalc_pid is None:
+            if goalc_pid is None:
                 raise PyMemoryEditorError("Compiler PID has not been assigned.")
 
-            self.goalc_process = OpenProcess(pid=self.goalc_pid)
+            self.goalc_process = OpenProcess(pid=goalc_pid)
             logger.debug("Found the goalc process: " + str(self.goalc_process.pid))
         except PyMemoryEditorError as e:
             self.log_error(logger, "Could not find the compiler process.")
